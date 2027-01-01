@@ -185,7 +185,7 @@ The three-dimensional plot consists of:
 
 The prominent peaks represent regions of stronger reconstructed radar signal responses corresponding to the simulated targets.
 
-![3D SAR Reflectivity Target Map](sarreflectivitytargetmap.png)
+![3D SAR Reflectivity Target Map](reflectivitytargetmap.png)
 
 ### 6.3 Cross-Verification of Target Coordinates
 
