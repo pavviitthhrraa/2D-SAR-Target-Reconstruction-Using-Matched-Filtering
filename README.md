@@ -1,209 +1,304 @@
 # 2D SAR Target Reconstruction Using Matched Filtering
 
-**A MATLAB-based implementation of Synthetic Aperture Radar (SAR) imaging using range and azimuth matched filtering techniques.**
+### MATLAB-Based Synthetic Aperture Radar Imaging | Digital Signal Processing
 
-![MATLAB](https://img.shields.io/badge/MATLAB-Implementation-orange)
+![MATLAB](https://img.shields.io/badge/Language-MATLAB-orange)
 ![Domain](https://img.shields.io/badge/Domain-Digital%20Signal%20Processing-blue)
-![Application](https://img.shields.io/badge/Application-Radar%20Imaging-green)
+![Application](https://img.shields.io/badge/Application-Radar%20Imaging-0A7EA4)
 
 ---
 
-## Project Overview
+## 1. Project Overview
 
-This project focuses on the reconstruction of a two-dimensional target image using Synthetic Aperture Radar (SAR) signal processing techniques.
+Synthetic Aperture Radar (SAR) is a radar imaging technique that uses the movement of a radar platform to generate high-resolution two-dimensional representations of ground targets.
 
-The implementation uses MATLAB to simulate radar echo signals and reconstruct target locations through matched filtering. It explores radar signal generation, range compression, azimuth processing, and image reconstruction to understand the fundamentals of SAR imaging and Digital Signal Processing.
+This project implements a 2D SAR target reconstruction system using MATLAB and matched filtering techniques. It explores the complete signal processing workflow, beginning with ground target definition and radar echo simulation, followed by range compression, azimuth compression and final target image reconstruction.
 
-The project also includes 3D reflectivity visualisation and cross-verification of reconstructed target locations against their original input coordinates.
+The reconstructed output is visualised through two-dimensional intensity maps and a three-dimensional reflectivity plot. The project also incorporates coordinate conversion and cross-verification to compare the reconstructed target locations with their original simulated positions.
 
-## Project Objectives
+The primary objective is to understand how Digital Signal Processing techniques can transform raw radar echo data into a focused two-dimensional target representation.
 
-- Understand the fundamental principles of Synthetic Aperture Radar.
-- Simulate radar echo signals and generate raw SAR data.
+---
+
+## 2. Project Objectives
+
+- Understand the working principles of Synthetic Aperture Radar.
+- Simulate radar echo signals corresponding to predefined ground targets.
+- Generate and analyse the raw SAR data matrix.
 - Implement matched filtering for range compression.
-- Perform azimuth compression for target focusing.
-- Reconstruct a two-dimensional SAR target image.
-- Visualise signal processing stages using MATLAB.
-- Verify reconstructed target locations against original coordinates.
+- Perform azimuth compression using Doppler signal processing.
+- Reconstruct a focused two-dimensional target image.
+- Visualise the signal processing stages using MATLAB.
+- Generate a three-dimensional reflectivity representation.
+- Convert time-domain coordinates into spatial coordinates.
+- Verify reconstructed target locations against the original input coordinates.
 
-## Technologies and Concepts Used
+---
 
-- **Programming Language:** MATLAB
-- **Domain:** Digital Signal Processing
-- **Imaging Technique:** Synthetic Aperture Radar
-- **Processing Technique:** Matched Filtering
-- **Signal Processing:** Range Compression and Azimuth Compression
-- **Visualisation:** 2D and 3D Plotting
+## 3. Technologies and Concepts Used
 
-## System Block Diagrams
+| Category | Technology / Concept |
+|---|---|
+| Programming Language | MATLAB |
+| Engineering Domain | Digital Signal Processing |
+| Imaging Technology | Synthetic Aperture Radar |
+| Signal Processing | Matched Filtering |
+| Processing Dimension | Fast Time / Range |
+| Processing Dimension | Slow Time / Azimuth |
+| Frequency Domain Processing | FFT and IFFT |
+| Visualisation | 2D Intensity Mapping |
+| Visualisation | 3D Mesh Plot |
+| Verification | Target Coordinate Comparison |
 
-This section illustrates the system architecture and processing workflow involved in the SAR target reconstruction process.
+---
 
-### 1. SAR System Block Diagram
+## 4. SAR System Block Diagram
 
-![SAR System Block Diagram](diagrams/sar_system_block_diagram.png)
+The following block diagram illustrates the overall workflow of the proposed 2D SAR target reconstruction system.
 
-### 2. Signal Processing Flowchart
+![SAR System Block Diagram](sarblockdiagram.png)
 
-![Signal Processing Flowchart](diagrams/signal_processing_flowchart.png)
+### Description of Processing Stages
 
-## Methodology
+**Stage 1: Ground Targets**
 
-The project follows a sequence of signal processing operations to obtain a focused two-dimensional target representation.
+Defines the target coordinates and reflectivity values used in the simulation.
 
-### 1. Raw Radar Data Generation
+**Stage 2: Raw Data Matrix**
 
-Simulated radar echo signals are generated based on the target coordinates and radar system parameters.
+Simulates radar echo returns using fast-time chirp signals and slow-time radar platform positions.
 
-The resulting raw data matrix contains complex signal information representing the received radar echoes.
+**Stage 3: Range Compression**
 
-### 2. Range Compression
+Processes the received radar echoes along the fast-time dimension using FFT, matched filtering and IFFT.
 
-Matched filtering is applied along the fast-time or range dimension.
+**Stage 4: Azimuth Compression**
 
-This process concentrates the received signal energy along the range direction, improving the ability to distinguish targets at different distances.
+Processes the signals along the slow-time dimension using Doppler processing, matched filtering and IFFT.
 
-### 3. Azimuth Compression
+**Stage 5: Final Target Image**
 
-Azimuth processing is performed along the slow-time dimension.
+Generates the reconstructed two-dimensional target representation and three-dimensional reflectivity plot.
 
-The phase variations associated with radar platform movement are processed to focus the target responses along the azimuth direction.
+---
 
-### 4. 2D Target Reconstruction
+## 5. Methodology
 
-The range-compressed and azimuth-compressed data are used to obtain the final focused two-dimensional target representation.
+The SAR reconstruction process consists of the following major stages.
 
-### 5. Visualisation and Verification
+### 5.1 Ground Target Definition
 
-The reconstructed image is displayed using MATLAB. A 3D reflectivity plot is also generated to visualise signal amplitude variations.
+The simulation begins by defining the ground target coordinates and their corresponding reflectivity values.
 
-Finally, the reconstructed target hotspots are visually compared with the original input target coordinates.
+These predefined target positions serve as reference coordinates for evaluating the reconstruction output.
 
-## MATLAB Implementation
+### 5.2 Raw Radar Data Generation
 
-The implementation is developed using MATLAB and covers the visualisation and verification of the SAR reconstruction process.
+Radar echo signals are simulated based on the target geometry and radar system parameters.
 
-### Signal Processing Visualisation
+The resulting raw data matrix contains complex radar signal information distributed across two dimensions:
 
-Three processing stages are displayed using MATLAB subplots:
+- **Fast Time:** Represents the received signal delay associated with target range.
+- **Slow Time:** Represents the radar platform movement along the azimuth direction.
 
-1. **Raw Data Matrix:** Visualisation of the received radar echo data before compression.
-2. **After Range Compression:** Visualisation of the data after range matched filtering.
-3. **After Azimuth Compression:** Visualisation of the focused target image after azimuth processing.
+The raw data contains phase variations that must be processed to obtain a focused target image.
 
-### 3D Reflectivity Visualisation
+### 5.3 Range Compression
 
-A 3D mesh plot is generated using the final azimuth-compressed data.
+Range compression is performed along the fast-time dimension.
 
-The plot represents:
+A matched filtering technique is applied to the received radar echoes to concentrate signal energy along the range direction.
 
-- X-axis: Fast time / Range.
-- Y-axis: Slow time / Azimuth.
-- Z-axis: Signal amplitude.
+The processing involves:
 
-This provides a three-dimensional representation of the reconstructed target reflectivity.
+1. Fast-time FFT.
+2. Matched filtering.
+3. Inverse FFT (IFFT).
 
-### Cross-Verification of Target Coordinates
+This operation improves the ability to distinguish targets located at different ranges.
 
-The time-domain axes are converted into spatial coordinates using:
+### 5.4 Azimuth Compression
 
-**Range distance:**
+Azimuth compression is performed along the slow-time dimension.
+
+As the radar platform moves, the received echoes from a target exhibit phase variations associated with the changing observation geometry.
+
+Azimuth processing uses Doppler information and matched filtering to focus the target responses along the azimuth direction.
+
+The processing involves:
+
+1. Slow-time FFT (Doppler processing).
+2. Azimuth matched filtering.
+3. Inverse FFT (IFFT).
+
+### 5.5 Two-Dimensional Target Reconstruction
+
+After range and azimuth compression, the processed radar data provides a focused two-dimensional representation of the simulated ground targets.
+
+The magnitude of the reconstructed complex data is used for image visualisation.
+
+### 5.6 Three-Dimensional Reflectivity Visualisation
+
+A three-dimensional mesh representation is generated from the final azimuth-compressed data.
+
+The surface illustrates the amplitude distribution of the reconstructed radar signal, where prominent peaks indicate strong target responses.
+
+### 5.7 Target Coordinate Cross-Verification
+
+The final reconstructed image is mapped from time-domain coordinates into spatial coordinates.
+
+The original target coordinates are then overlaid on the reconstructed image to visually compare the expected target positions with the reconstructed hotspots.
+
+---
+
+## 6. MATLAB Implementation
+
+The project is implemented in MATLAB using signal processing operations and visualisation functions.
+
+### 6.1 SAR Processing Stage Visualisation
+
+The implementation displays three important stages of the reconstruction process using MATLAB subplots.
+
+**A. Raw Data Matrix**
+
+Displays the magnitude of the simulated radar echo data before compression.
+
+**B. After Range Compression**
+
+Shows the concentration of radar signal energy along the range dimension after matched filtering.
+
+**C. After Azimuth Compression**
+
+Displays the final focused target responses after azimuth processing.
+
+![SAR Processing Stages](sarstages.png)
+
+### 6.2 3D Reflectivity Target Map
+
+The reconstructed SAR data is represented using MATLAB's `mesh()` function.
+
+The three-dimensional plot consists of:
+
+- X-axis: Fast Time / Range (microseconds).
+- Y-axis: Slow Time / Azimuth (seconds).
+- Z-axis: Signal Amplitude.
+
+The prominent peaks represent regions of stronger reconstructed radar signal responses corresponding to the simulated targets.
+
+![3D SAR Reflectivity Target Map](sarreflectivitytargetmap.png)
+
+### 6.3 Cross-Verification of Target Coordinates
+
+An additional verification stage compares the original target coordinates with the reconstructed image.
+
+The time axes are converted into spatial coordinates using the following relationships.
+
+**Range Distance**
 
 R = (c × τ) / 2
 
-**Azimuth distance:**
+Where:
+
+- R = Target range distance in metres.
+- c = Speed of light.
+- τ = Fast-time delay in seconds.
+
+The division by two accounts for the two-way travel of the radar signal.
+
+**Azimuth Distance**
 
 Y = v × η
 
 Where:
 
-- R = Range distance.
-- c = Speed of light.
-- τ = Fast-time delay.
-- Y = Azimuth distance.
+- Y = Azimuth distance in metres.
 - v = Radar platform velocity.
-- η = Slow time.
+- η = Slow time in seconds.
 
-The original target coordinates are overlaid on the reconstructed image using red circular markers.
+After coordinate conversion, the original target positions are overlaid on the reconstructed image using red circular markers.
 
-This allows visual comparison between the expected target positions and the reconstructed radar responses.
+This provides a visual comparison between the expected input target positions and the reconstructed radar responses.
 
-## Results and Visualisation
+The MATLAB implementation also displays the expected target coordinates in the Command Window for reference.
 
-The project generates the following outputs:
+---
 
-### 1. SAR Processing Stages
+## 7. Results and Observations
 
-Visual comparison of raw radar data, range-compressed data, and azimuth-compressed data.
+The simulation produces the following outputs:
 
-![SAR Processing Stages](results/processing_stages.png)
+1. **Raw SAR Data:** The initial radar echo matrix containing unfocused signal information.
+2. **Range-Compressed Data:** Signal energy becomes concentrated along the range dimension.
+3. **Azimuth-Compressed Data:** Target responses become focused along the azimuth dimension.
+4. **2D Target Reconstruction:** A focused representation of the simulated target locations.
+5. **3D Reflectivity Map:** A three-dimensional visualisation of the reconstructed signal amplitude.
+6. **Coordinate Cross-Verification:** A visual comparison of reconstructed target responses and original target coordinates.
 
-### 2. 3D Reflectivity Target Map
+The reconstructed output demonstrates the role of range and azimuth matched filtering in focusing simulated radar target responses.
 
-Three-dimensional representation of the reconstructed target signal amplitudes.
+---
 
-![3D Reflectivity Map](results/3d_reflectivity.png)
+## 8. Applications of Synthetic Aperture Radar
 
-### 3. Target Coordinate Cross-Verification
+SAR technology has several applications in real-world imaging and remote sensing:
 
-Visual comparison of reconstructed target hotspots with the original input target coordinates.
+- Earth observation and remote sensing.
+- Terrain mapping and geographical monitoring.
+- Environmental monitoring.
+- Agricultural monitoring.
+- Flood mapping and disaster management.
+- Radar-based imaging and research.
 
-![Target Cross Verification](results/cross_verification.png)
+---
 
-## How to Run the Project
+## 9. Future Scope
 
-1. Clone or download this repository.
-2. Open MATLAB.
-3. Navigate to the project directory.
-4. Open the main MATLAB script.
-5. Run the script to execute the SAR reconstruction and visualisation process.
+Potential extensions of this project include:
 
-```matlab
-run('main.m')
-```
+- Exploring alternative SAR image reconstruction algorithms.
+- Analysing the effects of noise on reconstructed target images.
+- Studying range and azimuth resolution.
+- Comparing different matched filtering techniques.
+- Investigating advanced SAR imaging and processing methods.
+- Evaluating reconstruction accuracy using numerical error measurements.
 
-## Repository Structure
+---
+
+## 10. Repository Structure
 
 ```text
 2D-SAR-Target-Reconstruction/
 │
 ├── README.md
 │
-├── src/
-│   ├── main.m
-│   └── supporting_functions.m
+├── main.m
 │
-├── diagrams/
-│   ├── sar_system_block_diagram.png
-│   └── signal_processing_flowchart.png
+├── sarstages.png
 │
-└── results/
-    ├── processing_stages.png
-    ├── 3d_reflectivity.png
-    └── cross_verification.png
+├── sarreflectivitytargetmap.png
+│
+└── sarblackdiagram.png
 ```
 
-## Applications of SAR Technology
+---
 
-Synthetic Aperture Radar has several applications in real-world scenarios, including:
+## 11. How to Run the Project
 
-- Remote sensing and Earth observation.
-- Terrain mapping and geographical monitoring.
-- Environmental and agricultural monitoring.
-- Disaster management and flood mapping.
-- Radar-based imaging and research.
+1. Clone or download this repository.
+2. Open MATLAB.
+3. Navigate to the downloaded project directory.
+4. Open the main MATLAB script.
+5. Execute the script to perform SAR simulation, signal processing, reconstruction and visualisation.
 
-## Future Scope
+Run using:
 
-Potential improvements and extensions include:
+```matlab
+run('main.m')
+```
 
-- Exploring alternative SAR image reconstruction algorithms.
-- Studying the effects of noise on reconstructed images.
-- Analysing range and azimuth resolution.
-- Comparing different matched filtering approaches.
-- Investigating more advanced SAR imaging techniques.
+---
 
-## Author
+## 12. Author
 
 **Pavithra K**
 
@@ -211,4 +306,4 @@ Electronics and Communication Engineering
 
 ---
 
-*An exploration of Digital Signal Processing through Synthetic Aperture Radar imaging and MATLAB-based reconstruction.*
+*Exploring radar imaging through Digital Signal Processing and MATLAB-based Synthetic Aperture Radar reconstruction.*
